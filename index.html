@@ -2,770 +2,280 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <title>Sympta — Symptom Tracking, Made Gentle</title>
-    <meta
-      name="description"
-      content="Sympta is a calm, guided symptom tracker that helps you log daily check-ins, spot patterns, and stay in control."
-    />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sympta: a calm symptom tracker and health journal</title>
+    <meta name="description" content="Sympta is a health journal for iPhone and iPad. Log symptoms, mood, meals, sleep and medications in a few taps or by voice, and bring a clear report to your next appointment." />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#1b6b4a" />
+    <meta name="apple-itunes-app" content="app-id=6758482143" />
     <link rel="canonical" href="https://trysympta.com/" />
-    <meta property="og:title" content="Sympta — Symptom Tracking App" />
-    <meta
-      property="og:description"
-      content="Log symptoms, mood, meals, sleep, and notes in a few taps or by voice. Spot patterns with calm, guided check-ins."
-    />
+    <link rel="icon" href="img/icon.png" />
+    <link rel="apple-touch-icon" href="img/icon.png" />
+    <meta property="og:title" content="Sympta: a calm symptom tracker and health journal" />
+    <meta property="og:description" content="Log how you feel in a few taps or by voice, and bring a clear report to your next appointment." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://trysympta.com/" />
-    <meta property="og:image" content="https://trysympta.com/AppIcon.png" />
+    <meta property="og:image" content="https://trysympta.com/img/share.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Sympta — Symptom Tracking App" />
-    <meta
-      name="twitter:description"
-      content="Log symptoms, mood, meals, sleep, and notes in a few taps or by voice."
-    />
-    <meta name="twitter:image" content="https://trysympta.com/AppIcon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap"
-      rel="stylesheet"
-    />
     <style>
       :root {
-        --bg: #0f1d18;
-        --bg-2: #122720;
-        --bg-3: #0b1512;
-        --text: #e9f6f1;
-        --muted: #a7c1b7;
-        --accent: #5bd6a2;
-        --accent-2: #46b68a;
-        --card: rgba(20, 45, 37, 0.7);
-        --stroke: rgba(98, 166, 140, 0.2);
-        --shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+        color-scheme: dark;
+        --night: #0c1813;
+        --card: #16251f;
+        --text: #f0f5f2;
+        --soft: #b6c4bc;
+        --mint: #5dd99a;
+        --gold: #ffcb5c;
+        --leaf: #1b6b4a;
       }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html,
+      * { box-sizing: border-box; min-width: 0; }
+      html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
       body {
         margin: 0;
+        background: var(--night);
         color: var(--text);
-        font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
-        background: radial-gradient(
-            circle at 20% 20%,
-            rgba(91, 214, 162, 0.18),
-            transparent 45%
-          ),
-          radial-gradient(
-            circle at 80% 0%,
-            rgba(70, 182, 138, 0.2),
-            transparent 45%
-          ),
-          linear-gradient(160deg, var(--bg), var(--bg-2), var(--bg-3));
-        min-height: 100vh;
-        background-color: var(--bg);
+        font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        overflow-x: clip;
       }
+      img { max-width: 100%; height: auto; display: block; }
+      a { color: inherit; }
+      a:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
+      h1, h2 { font-weight: 750; letter-spacing: -0.025em; line-height: 1.06; margin: 0; text-wrap: balance; }
+      h1 { font-size: clamp(40px, 6vw, 68px); }
+      h2 { font-size: clamp(30px, 4.2vw, 46px); }
+      h3 { font-size: 19px; line-height: 1.3; margin: 0 0 6px; }
+      p { margin: 0; text-wrap: pretty; }
+      .wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
+      .skip { position: absolute; left: -999px; }
+      .skip:focus { left: 16px; top: 12px; z-index: 9; background: #fff; color: #000; padding: 10px 16px; border-radius: 8px; }
 
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
+      /* Top */
+      .hero { background: radial-gradient(90% 70% at 78% 30%, #3fa377 0, transparent 70%), linear-gradient(170deg, #2c8a62, #14553a 75%, #0f4630); overflow: hidden; }
+      nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: calc(18px + env(safe-area-inset-top)) 0 18px; }
+      .brand { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; text-decoration: none; }
+      .brand img { width: 42px; height: 42px; border-radius: 11px; }
+      nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+      nav li a { display: block; padding: 10px 12px; font-size: 16px; text-decoration: none; }
+      nav li a:hover { text-decoration: underline; text-underline-offset: 5px; }
+      .top { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+      .top .say { padding: 40px 0 72px; }
+      .top p { font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; margin: 22px 0 30px; max-width: 32em; color: #e5f4ec; }
+      .badge { display: inline-block; }
+      .badge img { height: 58px; width: auto; }
+      .stage { position: relative; align-self: end; height: 620px; }
+      .phone { border-radius: 46px; border: 9px solid #0a120f; background: #0a120f; overflow: hidden; box-shadow: 0 0 0 1.5px #3d5a4d, 0 34px 60px #04120b70; }
+      .phone img { width: 100%; border-radius: 37px; }
+      .stage .phone { position: absolute; width: 330px; right: 24px; top: 34px; transform: rotate(4deg); }
+      .stage .panda { position: absolute; width: 330px; left: -20px; bottom: -26px; filter: drop-shadow(0 18px 24px #04120b60); }
 
-      .container {
-        width: min(1100px, 92vw);
-        margin: 0 auto;
-        padding: calc(28px + env(safe-area-inset-top)) 0
-          calc(80px + env(safe-area-inset-bottom));
-      }
+      /* Features */
+      .log { padding: 88px 0 24px; }
+      .log > p, .lead { color: var(--soft); font-size: 19px; line-height: 1.55; margin-top: 16px; max-width: 36em; }
+      .chips { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 30px 0 0; }
+      .chips li { padding: 9px 16px; border-radius: 99px; background: var(--card); border: 1px solid #2b4438; font-size: 16px; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 100px); align-items: center; padding: 64px 0; }
+      .row .shot { display: grid; place-items: center; height: 520px; border-radius: 32px; background: linear-gradient(165deg, #24704f, #12402d); overflow: hidden; align-items: start; padding-top: 48px; }
+      .row .shot .phone { width: min(300px, 76%); }
+      .row.flip .shot { order: 2; }
+      .shot .paper { width: 84%; border-radius: 8px; transform: rotate(-3deg); box-shadow: 0 24px 50px #04120b80; }
+      .low .phone img { margin-top: -34%; }
+      .note { color: var(--soft); font-size: 15px; margin-top: 18px; max-width: 36em; }
 
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 12px 0 16px;
-        z-index: 10;
-      }
+      /* Garden */
+      .garden { background: #cfe8d6; color: #12362a; margin-top: 56px; overflow: hidden; }
+      .garden .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 6vw, 80px); align-items: center; }
+      .garden .text { padding: 72px 0; }
+      .garden .lead { color: #2b5444; }
+      .garden dl { margin: 30px 0 0; display: grid; gap: 18px; }
+      .garden dt { font-weight: 700; font-size: 18px; }
+      .garden dd { margin: 2px 0 0; color: #2b5444; }
+      .garden .scene { align-self: stretch; margin-right: calc((min(1140px, 100vw - 40px) - 100vw) / 2); min-height: 600px; background: url("img/garden.webp") center 78% / cover; }
 
-      .brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-      }
+      /* Privacy */
+      .privacy { padding: 96px 0 40px; }
+      .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 44px; }
+      .facts p { color: var(--soft); }
+      .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+      .links a { padding: 12px 20px; border: 1.5px solid #3f6352; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 16px; }
+      .links a:hover { background: var(--card); }
 
-      .brand img {
-        width: 44px;
-        height: 44px;
-        border-radius: 12px;
-        box-shadow: inset 0 0 0 1px var(--stroke), var(--shadow);
-      }
+      /* Questions */
+      .faq { padding: 72px 0 96px; display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 40px; }
+      details { border-bottom: 1px solid #2b4438; }
+      details:first-child { border-top: 1px solid #2b4438; }
+      summary { cursor: pointer; list-style: none; padding: 20px 44px 20px 0; font-weight: 650; font-size: 18px; line-height: 1.4; position: relative; }
+      summary::-webkit-details-marker { display: none; }
+      summary::after { content: ""; position: absolute; right: 8px; top: 27px; width: 9px; height: 9px; border: solid var(--mint); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+      details[open] summary::after { transform: rotate(225deg); top: 32px; }
+      details p { color: var(--soft); padding: 0 44px 22px 0; }
 
-      .brand span {
-        font-family: "Fraunces", serif;
-        font-weight: 700;
-        font-size: 22px;
-        letter-spacing: 0.2px;
-      }
+      .end { background: linear-gradient(170deg, #2c8a62, #14553a); text-align: center; padding: 76px 0; }
+      .end .badge { margin-top: 28px; }
+      .end .badge img { margin: 0 auto; }
+      .end p { margin: 14px auto 0; color: #e5f4ec; font-size: 18px; }
+      .end .price { font-size: 15px; max-width: 34em; margin-top: 22px; }
+      footer { padding: 40px 0 calc(48px + env(safe-area-inset-bottom)); color: var(--soft); font-size: 15px; }
+      footer nav { padding: 0 0 18px; justify-content: flex-start; flex-wrap: wrap; gap: 6px 24px; }
+      footer a { padding: 6px 0; }
+      footer p { max-width: 62em; margin-top: 10px; }
 
-      .nav-links {
-        display: flex;
-        gap: 18px;
-        color: var(--muted);
-        font-size: 14px;
+      @media (max-width: 860px) {
+        .top, .row, .garden .wrap, .faq { grid-template-columns: 1fr; }
+        .top { gap: 0; }
+        .top .say { padding: 28px 0 8px; }
+        .stage { height: 500px; width: min(100%, 440px); margin-inline: auto; }
+        .stage .phone { width: 270px; right: 8px; border-radius: 40px; }
+        .stage .phone img { border-radius: 31px; }
+        .stage .panda { width: 240px; left: -14px; }
+        .log { padding-top: 64px; }
+        .row { padding: 36px 0; gap: 28px; }
+        .row.flip .shot { order: 0; }
+        .row .shot { height: 440px; }
+        .garden .text { padding: 56px 0 0; }
+        .garden .scene { min-height: 0; aspect-ratio: 1; margin-inline: -20px; background-position: center 88%; }
+        .facts { grid-template-columns: 1fr; gap: 26px; }
+        .privacy { padding-top: 64px; }
+        .faq { padding: 48px 0 72px; gap: 24px; }
       }
-
-      .hero {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 36px;
-        align-items: center;
-        padding: 32px 0 48px;
+      @media (max-width: 480px) {
+        .hero nav ul { display: none; }
       }
-
-      .hero-center {
-        text-align: center;
-        grid-column: 1 / -1;
-        margin-bottom: 24px;
-      }
-
-      .hero h1 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(34px, 6vw, 56px);
-        margin: 0 0 14px;
-        line-height: 1.05;
-        letter-spacing: -0.4px;
-      }
-
-      .hero p {
-        color: var(--muted);
-        font-size: 17px;
-        line-height: 1.6;
-        margin: 0 0 24px;
-      }
-
-      .cta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        align-items: center;
-      }
-
-      .support-link {
-        display: inline-flex;
-        margin-top: 10px;
-        color: var(--muted);
-        font-size: 14px;
-      }
-
-      .appstore-badge img {
-        height: 72px;
-        width: auto;
-        display: block;
-      }
-
-      .cta-center {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 12px 18px;
-        border-radius: 999px;
-        font-weight: 600;
-        letter-spacing: 0.2px;
-        transition: transform 0.2s ease, box-shadow 0.2s ease;
-      }
-
-      .btn-primary {
-        background: linear-gradient(135deg, var(--accent), var(--accent-2));
-        color: #0b1512;
-        box-shadow: 0 12px 30px rgba(70, 182, 138, 0.35);
-      }
-
-      .btn-secondary {
-        border: 1px solid var(--stroke);
-        color: var(--text);
-        background: rgba(18, 39, 32, 0.5);
-      }
-
-      .btn:hover {
-        transform: translateY(-2px);
-      }
-
-      .hero-card {
-        background: var(--card);
-        border-radius: 24px;
-        padding: 22px;
-        border: 1px solid var(--stroke);
-        box-shadow: var(--shadow);
-        position: relative;
-        overflow: hidden;
-        margin: 0 auto;
-        max-width: 560px;
-        justify-self: center;
-      }
-
-      .hero-card::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-            circle at top right,
-            rgba(91, 214, 162, 0.22),
-            transparent 40%
-          ),
-          radial-gradient(
-            circle at bottom left,
-            rgba(70, 182, 138, 0.2),
-            transparent 35%
-          );
-        opacity: 0.8;
-        pointer-events: none;
-      }
-
-      .stat-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-        position: relative;
-        z-index: 1;
-      }
-
-      .stat {
-        background: rgba(9, 20, 16, 0.6);
-        border: 1px solid var(--stroke);
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      .stat h3 {
-        margin: 0 0 4px;
-        font-size: 20px;
-      }
-
-      .stat span {
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .pill-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .pill {
-        padding: 6px 12px;
-        border-radius: 999px;
-        border: 1px solid var(--stroke);
-        background: rgba(12, 26, 21, 0.6);
-        font-size: 12px;
-        color: var(--muted);
-      }
-
-      .section {
-        margin-top: 56px;
-      }
-
-      .section h2 {
-        font-family: "Fraunces", serif;
-        font-size: clamp(24px, 4vw, 36px);
-        margin: 0 0 10px;
-      }
-
-      .section p {
-        color: var(--muted);
-        margin: 0 0 24px;
-        line-height: 1.6;
-      }
-
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .feature {
-        background: var(--card);
-        border: 1px solid var(--stroke);
-        border-radius: 18px;
-        padding: 18px;
-        min-height: 160px;
-      }
-
-      .feature h3 {
-        margin: 12px 0 6px;
-        font-size: 16px;
-      }
-
-      .feature span {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .feature .icon {
-        width: 36px;
-        height: 36px;
-        border-radius: 10px;
-        background: rgba(91, 214, 162, 0.15);
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        color: var(--accent);
-      }
-
-      .split {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 24px;
-      }
-
-      .list {
-        display: grid;
-        gap: 10px;
-      }
-
-      .list-item {
-        display: flex;
-        gap: 10px;
-        align-items: flex-start;
-        color: var(--muted);
-      }
-
-      .list-item strong {
-        color: var(--text);
-        font-weight: 600;
-      }
-
-      .reviews {
-        display: grid;
-        gap: 12px;
-      }
-
-      .faq {
-        display: grid;
-        gap: 12px;
-      }
-
-      .faq-item {
-        background: var(--card);
-        border: 1px solid var(--stroke);
-        border-radius: 16px;
-        padding: 16px;
-      }
-
-      .faq-item h3 {
-        margin: 0 0 6px;
-        font-size: 15px;
-      }
-
-      .faq-item p {
-        margin: 0;
-        font-size: 13px;
-        color: var(--muted);
-      }
-
-      .review {
-        background: rgba(7, 17, 13, 0.6);
-        border: 1px solid var(--stroke);
-        border-radius: 16px;
-        padding: 14px;
-      }
-
-      .review h4 {
-        margin: 0 0 6px;
-        font-size: 14px;
-      }
-
-      .review span {
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .footer {
-        margin-top: 64px;
-        border-top: 1px solid var(--stroke);
-        padding-top: 20px;
-        color: var(--muted);
-        font-size: 12px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-        justify-content: center;
-        text-align: center;
-      }
-
-      .footer span::after {
-        content: "•";
-        margin-left: 10px;
-        color: var(--muted);
-      }
-
-      .footer span:last-child::after {
-        content: "";
-        margin: 0;
-      }
-
-      .bottom-cta {
-        margin-top: 24px;
-        display: flex;
-        justify-content: center;
-      }
-
-      .reveal {
-        opacity: 0;
-        transform: translateY(30px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-      }
-
-      .reveal.is-visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      .floaty {
-        position: absolute;
-        border-radius: 999px;
-        filter: blur(0.5px);
-        opacity: 0.4;
-        pointer-events: none;
-        mix-blend-mode: screen;
-      }
-
-      .floaty.one {
-        width: 140px;
-        height: 140px;
-        background: radial-gradient(
-          circle,
-          rgba(91, 214, 162, 0.4),
-          transparent 65%
-        );
-        top: 140px;
-        right: 8%;
-      }
-
-      .floaty.two {
-        width: 220px;
-        height: 220px;
-        background: radial-gradient(
-          circle,
-          rgba(70, 182, 138, 0.35),
-          transparent 70%
-        );
-        bottom: 120px;
-        left: 6%;
-      }
-
-      @media (max-width: 960px) {
-        .hero,
-        .split {
-          grid-template-columns: 1fr;
-        }
-        .feature-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-
-      @media (max-width: 640px) {
-        .nav-links {
-          display: none;
-        }
-        .nav {
-          flex-wrap: wrap;
-          justify-content: center;
-        }
-        .brand {
-          width: 100%;
-          justify-content: center;
-        }
-        .hero {
-          gap: 24px;
-        }
-        .appstore-badge {
-          display: flex;
-          justify-content: center;
-        }
-        .appstore-badge img {
-          height: 72px;
-        }
-        .support-link {
-          justify-content: center;
-        }
-        .feature-grid {
-          grid-template-columns: 1fr;
-        }
-      }
+      @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
   </head>
   <body>
-    <div class="floaty one"></div>
-    <div class="floaty two"></div>
-    <div class="container">
-      <nav class="nav">
-        <div class="brand">
-          <img src="AppIcon.png" alt="Sympta logo" />
-          <span>Sympta</span>
-        </div>
-        <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#insights">Insights</a>
-          <a href="#privacy">Privacy</a>
-        </div>
-      </nav>
-
-      <section class="hero">
-        <div class="hero-center reveal">
-          <h1>Symptom tracking that feels calm, clear, and kind.</h1>
-          <p>
-            Sympta is a symptom tracker and health journal for iPhone and iPad.
-            Log symptoms, meals, mood, sleep, and notes in a few taps — or speak
-            naturally and let AI draft your check‑in. Spot patterns over time,
-            track triggers, and stay in control of your data.
-          </p>
-          <div class="cta-center">
-            <a
-              class="appstore-badge"
-              href="https://apps.apple.com/app/sympta-symptom-tracker/id6758482143"
-              aria-label="Download on the App Store"
-            >
-              <img
-                src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83"
-                alt="Download on the App Store"
-              />
-            </a>
-            <a class="support-link" href="mailto:support@trysympta.com"
-              >Questions? Talk to Support</a
-            >
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="hero">
+      <div class="wrap">
+        <nav aria-label="Main">
+          <a class="brand" href="/"><img src="img/icon.png" alt="" width="42" height="42" />Sympta</a>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#questions">Questions</a></li>
+          </ul>
+        </nav>
+        <div class="top">
+          <div class="say">
+            <h1>Symptom tracking that feels calm, clear and kind.</h1>
+            <p>Sympta is a health journal for iPhone and iPad. Note how you feel in a few taps or just say it out loud, look back over your days, and bring a clear record to your next appointment.</p>
+            <a class="badge" href="https://apps.apple.com/app/sympta-symptom-tracker/id6758482143"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" height="58" /></a>
+          </div>
+          <div class="stage">
+            <div class="phone"><img src="img/home.webp" width="660" height="1434" alt="Sympta's home screen, with a button to start today's check-in, the last seven days and recent entries" /></div>
+            <img class="panda" src="img/panda.webp" width="715" height="675" alt="Sympta the panda, waving" />
           </div>
         </div>
-
-        <div class="hero-card reveal">
-          <div class="stat-grid">
-            <div class="stat">
-              <h3>5s</h3>
-              <span>Start a check‑in</span>
-            </div>
-            <div class="stat">
-              <h3>1 tap</h3>
-              <span>Reuse a past day</span>
-            </div>
-            <div class="stat">
-              <h3>PDF</h3>
-              <span>Export summaries</span>
-            </div>
-            <div class="stat">
-              <h3>AI</h3>
-              <span>Voice → structured logs</span>
-            </div>
-          </div>
-          <div class="pill-row">
-            <span class="pill">Symptoms</span>
-            <span class="pill">Meals</span>
-            <span class="pill">Mood</span>
-            <span class="pill">Sleep</span>
-            <span class="pill">Notes</span>
-            <span class="pill">Insights</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="features">
-        <h2 class="reveal">A symptom tracker built for real life.</h2>
-        <p>
-          Sympta is a symptom tracker for iPhone and iPad that makes daily
-          health tracking simple. Log symptoms, mood, meals, sleep, and notes,
-          or use voice to create a check‑in in seconds.
-        </p>
-        <div class="feature-grid">
-          <div class="feature reveal">
-            <div class="icon">✦</div>
-            <h3>Quick daily check‑ins</h3>
-            <span>Log symptoms, meals, mood, and sleep without friction.</span>
-          </div>
-          <div class="feature reveal">
-            <div class="icon">🎙</div>
-            <h3>Voice + AI autofill</h3>
-            <span>Speak naturally. Review and edit before saving.</span>
-          </div>
-          <div class="feature reveal">
-            <div class="icon">📅</div>
-            <h3>Calendar & patterns</h3>
-            <span>See your month at a glance and spot trends over time.</span>
-          </div>
-          <div class="feature reveal">
-            <div class="icon">🔁</div>
-            <h3>Reuse past days</h3>
-            <span>Prefill a previous entry and adjust what changed.</span>
-          </div>
-          <div class="feature reveal">
-            <div class="icon">📄</div>
-            <h3>Exportable reports</h3>
-            <span>Share PDF summaries with clinicians or for yourself.</span>
-          </div>
-          <div class="feature reveal">
-            <div class="icon">🔒</div>
-            <h3>Private & secure</h3>
-            <span>Your data is yours. Export or delete anytime.</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section split" id="insights">
-        <div class="reveal">
-          <h2>Insights from your health tracking, not guesswork.</h2>
-          <p>
-            We use inclusive language and gentle prompts, so the app supports
-            you — it never judges you.
-          </p>
-          <div class="list">
-            <div class="list-item">
-              <strong>Trend views:</strong>
-              <span>See patterns across mood, sleep, and symptoms.</span>
-            </div>
-            <div class="list-item">
-              <strong>Daily clarity:</strong>
-              <span>One entry per day, easy to edit when needed.</span>
-            </div>
-            <div class="list-item">
-              <strong>Gentle reminders:</strong>
-              <span>Choose times that fit your routine.</span>
-            </div>
-          </div>
-        </div>
-        <div class="reviews">
-          <div class="review reveal">
-            <h4>“Finally a tracker that feels calm.”</h4>
-            <span>— Maya</span>
-          </div>
-          <div class="review reveal">
-            <h4>“Voice logging makes it effortless.”</h4>
-            <span>— Sam</span>
-          </div>
-          <div class="review reveal">
-            <h4>“I can actually see my patterns now.”</h4>
-            <span>— Erin</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="privacy">
-        <h2 class="reveal">Private, secure symptom tracking.</h2>
-        <p>
-          Sympta is a private symptom tracker. If you use Voice + AI, your
-          transcript is processed to draft your entry and you always review
-          before saving. We do not sell your data.
-        </p>
-        <div class="cta">
-          <a class="btn btn-secondary" href="https://trysympta.com/privacy-policy"
-            >Privacy Policy</a
-          >
-          <a
-            class="btn btn-secondary"
-            href="https://trysympta.com/terms-and-conditions/"
-            >Terms &amp; Conditions</a
-          >
-        </div>
-      </section>
-
-      <section class="section" id="faq">
-        <h2 class="reveal">FAQ</h2>
-        <div class="faq">
-          <div class="faq-item reveal">
-            <h3>Can I track symptoms, mood, meals, and sleep together?</h3>
-            <p>
-              Yes. Sympta lets you log symptoms, mood, meals, sleep, and notes
-              in a single daily check‑in.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>How does Voice + AI work?</h3>
-            <p>
-              You speak your check‑in naturally. Sympta drafts a structured
-              entry, and you review and edit before saving.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Can I enter symptoms manually?</h3>
-            <p>
-              Yes. Manual entry lets you add symptoms, meals, mood, sleep, and
-              notes with full control.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Does my data stay on my phone?</h3>
-            <p>
-              Your entries stay on your device by default, and you can export
-              or delete your data anytime.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Can I reuse a previous day?</h3>
-            <p>
-              Yes. Reuse a past entry as a template, then adjust anything that
-              changed.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Can I export my data?</h3>
-            <p>
-              Yes. You can export summaries to PDF (and CSV where supported) to
-              share or keep for your records.
-            </p>
-          </div>
-          <div class="faq-item reveal">
-            <h3>Is Sympta available on iPhone and iPad?</h3>
-            <p>
-              Yes. Sympta is built for iOS and works on both iPhone and iPad.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <div class="bottom-cta">
-        <a
-          class="btn btn-primary"
-          href="https://apps.apple.com/app/sympta-symptom-tracker/id6758482143"
-          >Download Sympta</a
-        >
       </div>
-      <footer class="footer">
-        <span>© 2026 Sympta. All rights reserved.</span>
-        <span>Questions? support@trysympta.com</span>
-        <span><a href="https://trysympta.com/privacy-policy">Privacy Policy</a></span>
-        <span>
-          <a href="https://trysympta.com/terms-and-conditions/"
-            >Terms &amp; Conditions</a
-          >
-        </span>
-      </footer>
-    </div>
-    <script>
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
+    </header>
 
-      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-    </script>
+    <main id="main">
+      <div class="wrap" id="features">
+        <section class="log">
+          <h2>One check-in for your whole day</h2>
+          <p>Choose what matters to you and leave out the rest.</p>
+          <ul class="chips">
+            <li>Symptoms</li><li>Mood</li><li>Sleep</li><li>Meals</li><li>Medications</li><li>Energy</li><li>Stress</li><li>Water</li><li>Bowel movements</li><li>Period and cycle</li><li>Notes</li>
+          </ul>
+        </section>
+
+        <section class="row">
+          <div class="shot"><div class="phone"><img loading="lazy" src="img/entry.webp" width="660" height="1434" alt="A check-in with symptoms, mood and sleep filled in" /></div></div>
+          <div>
+            <h2>Quick on the good days, and on the hard ones</h2>
+            <p class="lead">Tap to add what you noticed. If today looks like another day, reuse that entry and change what's different. Reminders arrive at the times you pick.</p>
+          </div>
+        </section>
+
+        <section class="row flip">
+          <div class="shot low"><div class="phone"><img loading="lazy" src="img/voice.webp" width="660" height="1434" alt="The voice screen, with a large record button" /></div></div>
+          <div>
+            <h2>Too tired to type? Just talk.</h2>
+            <p class="lead">Describe your day in your own words and Sympta drafts the entry. You check it before anything is saved.</p>
+            <p class="note">Voice + AI is optional. It uses Apple's speech recognition and Google's Gemini AI, and Sympta asks for your consent first.</p>
+          </div>
+        </section>
+
+        <section class="row">
+          <div class="shot low"><div class="phone"><img loading="lazy" src="img/homepopup.webp" width="660" height="1434" alt="A card saying sleep and mood appear linked, with the average mood after longer and shorter nights" /></div></div>
+          <div>
+            <h2>See what tends to show up together</h2>
+            <p class="lead">After a few check-ins, Sympta can point out things that often appear on the same days, such as sleep and mood.</p>
+            <p class="note">Patterns come only from what you log. They don't show causes, and they aren't medical advice.</p>
+          </div>
+        </section>
+
+        <section class="row flip">
+          <div class="shot"><img class="paper" loading="lazy" src="img/report.webp" width="1000" height="1294" alt="A Sympta report with frequent symptoms, medications and mood on one page" /></div>
+          <div>
+            <h2>Walk into appointments prepared</h2>
+            <p class="lead">Turn your journal into a PDF to share with your doctor. Prefer a spreadsheet? Export a CSV.</p>
+          </div>
+        </section>
+      </div>
+
+      <section class="garden">
+        <div class="wrap">
+          <div class="text">
+            <h2>A panda who's glad you came</h2>
+            <p class="lead">Checking in earns bamboo for Sympta, who lives in a quiet garden called the Sanctuary. Version 1.6.0, coming soon, gives it a whole new look and adds:</p>
+            <dl>
+              <div><dt>A bamboo shop</dt><dd>Hats, scarves, glasses, little friends and new places.</dd></div>
+              <div><dt>Invite someone close</dt><dd>Their panda sits beside yours. Send a hug, a cup of tea or a gift.</dd></div>
+              <div><dt>Your journal stays yours</dt><dd>People you invite see your panda and the messages you pick. They never see your journal.</dd></div>
+            </dl>
+          </div>
+          <div class="scene" role="img" aria-label="Two pandas side by side in a bamboo garden"></div>
+        </div>
+      </section>
+
+      <div class="wrap">
+        <section class="privacy" id="privacy">
+          <h2>Your journal belongs to you</h2>
+          <div class="facts">
+            <div><h3>Not on our servers</h3><p>We can't read your journal. You can lock the app with Face ID or Touch ID, and export your entries whenever you like.</p></div>
+            <div><h3>AI only if you say yes</h3><p>Voice + AI and AI Summary send only what they need to Google's Gemini AI, after you agree. You can switch them off at any time.</p></div>
+            <div><h3>Never sold</h3><p>We don't sell your data or share your health data with advertisers. Usage analytics are off unless you allow them.</p></div>
+          </div>
+          <div class="links">
+            <a href="/privacy-policy/">Privacy Policy</a>
+            <a href="/terms-and-conditions/">Terms of Service</a>
+          </div>
+        </section>
+
+        <section class="faq" id="questions">
+          <h2>Questions</h2>
+          <div>
+            <details open><summary>Is Sympta a medical device?</summary><p>No. Sympta is a personal journal. It doesn't diagnose, treat or monitor any condition, and it doesn't give medical advice. Always talk to a healthcare professional about your health, and contact emergency services in an emergency.</p></details>
+            <details><summary>How much does it cost?</summary><p>Sympta needs a monthly or annual subscription. The app shows the price in your currency, and any free trial you can get, before you subscribe. You can cancel in your App Store settings.</p></details>
+            <details><summary>Does my journal sync between my devices?</summary><p>Up to version 1.5.2, your journal syncs through your own iCloud account when iCloud is on. From version 1.6.0, coming soon, it stays on the device you use. To move to a new device, you'll be able to make a backup file in Settings and restore it there. The file isn't encrypted by Sympta, so keep it somewhere private.</p></details>
+            <details><summary>Do I have to use AI?</summary><p>No. You can log everything by hand, and turn all AI features off in Settings.</p></details>
+            <details><summary>Can I export or delete my data?</summary><p>Yes. Export to PDF or CSV at any time, and delete any entry in the app.</p></details>
+            <details><summary>Which devices and languages does it support?</summary><p>iPhone and iPad with iOS 17.6 or later. Sympta is available in English, Arabic, Dutch, French, German, Japanese, Korean, Portuguese and Spanish.</p></details>
+          </div>
+        </section>
+      </div>
+
+      <section class="end">
+        <div class="wrap">
+          <h2>Start with today</h2>
+          <p>Your first check-in only takes a few taps.</p>
+          <a class="badge" href="https://apps.apple.com/app/sympta-symptom-tracker/id6758482143"><img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/en-us?size=250x83" alt="Download on the App Store" height="58" /></a>
+          <p class="price">Sympta needs a subscription. The price, and any free trial you can get, are shown before you subscribe.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <nav aria-label="Footer">
+          <a href="mailto:support@trysympta.com">support@trysympta.com</a>
+          <a href="/privacy-policy/">Privacy Policy</a>
+          <a href="/terms-and-conditions/">Terms of Service</a>
+        </nav>
+        <p>Sympta is a personal health journal, not a medical device. It does not provide medical advice, diagnosis or treatment recommendations. App screens show version 1.6.0 with sample data.</p>
+        <p>© 2026 Niall Canning, trading as Sympta. Apple, the Apple logo, iPhone, iPad, Face ID and Touch ID are trademarks of Apple Inc. App Store is a service mark of Apple Inc.</p>
+      </div>
+    </footer>
   </body>
 </html>
