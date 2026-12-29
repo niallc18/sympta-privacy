@@ -74,10 +74,11 @@
   <body>                                                                        
       <div class="container">                                                   
           <h1>Privacy Policy</h1>
-          <p class="last-updated">Last updated: November 2026</p>
+          <p class="last-updated">Last updated: December 2026</p>
+          <p><strong>Which version do you have?</strong> This policy describes Sympta 1.6.0 and later. In earlier versions, your journal and summaries are also kept in your personal iCloud account, where they sync between your Apple devices if iCloud is on. Panda sharing and the backup file in Settings are only in version 1.6.0 and later. You can see your version in Sympta's Settings.</p>
 
           <h2>Overview</h2>
-          <p>Sympta ("we", "our", or "the app") is a personal health journal that helps you log symptoms, meals, medications, mood, sleep and related notes. Your journal is stored on your device and, if you enable it, in your personal iCloud account. A small number of optional features send data off your device, and this policy explains exactly what, where, and why.</p>
+          <p>Sympta ("we", "our", or "the app") is a personal health journal that helps you log symptoms, meals, medications, mood, sleep and related notes. Your journal is stored on your device. From version 1.6.0, Sympta does not put it in iCloud. A small number of optional features send data off your device, and this policy explains exactly what, where, and why.</p>
 
           <h2>Who We Are</h2>
           <p>The controller responsible for your personal data is:</p>
@@ -95,7 +96,7 @@
 
           <h2>Information We Collect</h2>
           <ul>
-              <li><span class="highlight">Health Data:</span> Symptoms, severity levels, meals, medications, mood, sleep, energy, stress, water, bowel movements, period flow, and notes you enter. This is stored on your device and in your iCloud account, not on our servers.</li>
+              <li><span class="highlight">Health Data:</span> Symptoms, severity levels, meals, medications, mood, sleep, energy, stress, water, bowel movements, period flow, and notes you enter. This is stored on your device, not on our servers and, from version 1.6.0, not in iCloud.</li>
               <li><span class="highlight">Name:</span> If you enter a name, it is stored on your device only and is used to personalise the app and your exported reports.</li>
               <li><span class="highlight">Usage Data:</span> Pseudonymous app usage analytics, only if you allow them (see "Analytics" below)</li>
               <li><span class="highlight">Subscription Data:</span> Purchase information processed by Apple and by RevenueCat, our subscription management provider</li>
@@ -104,8 +105,10 @@
           <h2>How Your Data is Stored</h2>
           <ul>
               <li>All your health entries are stored locally on your device</li>
-              <li>If you enable iCloud, your data syncs across your Apple devices using your personal iCloud account</li>
-              <li>We do not have access to your iCloud data</li>
+              <li>Your journal does not sync between devices. Up to version 1.5.2, Sympta synced it through your personal iCloud account. That stopped with version 1.6.0. See "Your Rights" for how to remove an older copy</li>
+              <li>You can make a backup file in Settings and restore from it. It contains your whole journal and is not encrypted by Sympta, so keep it somewhere private. You choose where it goes, and we never receive it</li>
+              <li>If you back up your whole device, for example with Apple's iCloud Backup, iOS may include Sympta's data in that backup. You control this in your device settings</li>
+              <li>We do not have access to your journal or to anything in your iCloud account</li>
               <li>We do not store your health data on our servers</li>
           </ul>
 
@@ -129,7 +132,7 @@
               <li>You choose which trackers to include or exclude before generating a summary. Anything you exclude is not sent.</li>
               <li>Your name, voice recordings and audio are never sent</li>
               <li>We do not store your health data or the AI-generated summaries on our servers</li>
-              <li>Generated summaries are stored locally on your device and in your personal iCloud account</li>
+              <li>Generated summaries are stored on your device</li>
           </ul>
 
           <h2>How the AI Requests Are Handled</h2>
@@ -149,13 +152,24 @@
           <ul>
               <li>We do not share your health data with advertisers</li>
               <li>We do not share data with healthcare providers unless you export it and share it yourself</li>
+              <li>Friends and family see only what is described in "Panda Sharing" below, and only if you invite them</li>
               <li>To run the app we use the service providers listed below. They process data on our behalf and only for the purposes described in this policy. Only Google receives health data, and only when you use one of the optional AI features above.</li>
           </ul>
           <ul>
               <li><span class="highlight">Google (Gemini API, Firebase, Google Cloud):</span> AI processing, anonymous sign-in, app verification and usage limits</li>
-              <li><span class="highlight">Apple:</span> iCloud sync, speech recognition, and payments</li>
+              <li><span class="highlight">Apple:</span> panda sharing, speech recognition, and payments</li>
               <li><span class="highlight">RevenueCat:</span> subscription management (purchase status, not health data) and, only if you allow it, Apple Ads attribution, described below</li>
               <li><span class="highlight">PostHog:</span> app usage analytics, only if you allow them, described below (never health data)</li>
+          </ul>
+
+          <h2>Panda Sharing</h2>
+          <p>You can choose to share your panda with people you invite, such as family or friends. This is off until you agree to it in the app and invite someone. It works through Apple's iCloud, not our servers, and we cannot see your panda, who you share it with, or what you send each other.</p>
+          <ul>
+              <li><span class="highlight">What people you invite see:</span> your panda, what it is wearing, its little friend, the backdrop you choose, and a panda status if you pick one that day, such as "Could use a hug" or "Something to celebrate". They may also see the name on your iCloud account.</li>
+              <li><span class="highlight">What they never see:</span> your mood, symptoms, notes, medications or anything else in your journal, or whether you checked in. A panda status is only ever picked by you. Sympta never suggests one or fills it in from your journal, and it is removed from view at midnight.</li>
+              <li><span class="highlight">What you can send each other:</span> a hello (a wave, hug, tea, bamboo, dance or umbrella), a heart, and gifts from the bamboo shop. These are fixed choices. Nobody can type a message.</li>
+              <li><span class="highlight">Where it is kept:</span> your panda and what people send it are kept in your iCloud account. What you send is kept in the iCloud account of the person you send it to, with the date and your iCloud identity. Sympta shows it only to them, but it is stored in the space they share with everyone they invited, so those people could technically access it.</li>
+              <li><span class="highlight">Change or stop at any time:</span> you can clear your status, remove a person, or stop sharing. Stopping deletes your shared panda, and everything sent to it, from iCloud. People may keep seeing the last update on their device until the end of that day.</li>
           </ul>
 
           <h2>Analytics</h2>
@@ -163,7 +177,7 @@
           <ul>
               <li><span class="highlight">Only if you allow it:</span> the app asks once ("Help improve Sympta?"). Until you tap Allow, analytics are switched off completely and nothing is stored on your device for this purpose. If you choose No thanks, nothing is collected.</li>
               <li><span class="highlight">Change your mind anytime:</span> use the "Share usage data" switch in Settings. Turning it off stops collection and clears the analytics identifier from your device.</li>
-              <li>We log only usage events, such as which screen was viewed, which subscription plan was selected, or that an entry was logged or a summary generated, together with your subscription status</li>
+              <li>We log only usage events, such as which screen was viewed, which subscription plan was selected, that an entry was logged or a summary generated, or which kind of hello or gift was sent (never to whom), together with your subscription status</li>
               <li>Events are linked to a random identifier, not to your name, email address or Apple ID</li>
               <li>We never send your health data, symptom details, notes, voice transcripts, or your name to PostHog</li>
               <li>Your analytics data is processed and stored on PostHog's servers in the European Union</li>
@@ -185,6 +199,7 @@
           <p>If you are in the UK or the European Economic Area, we rely on the following legal bases under the UK GDPR and the EU GDPR:</p>
           <ul>
               <li><span class="highlight">Optional AI features:</span> Because these involve health data, we rely on your explicit consent (Article 6(1)(a) and Article 9(2)(a)). You give it in the app before first using each feature, and you can withdraw it at any time by turning off Smart features in Settings. Withdrawing consent does not affect processing that happened before.</li>
+              <li><span class="highlight">Panda sharing:</span> Because a status you pick could say something about how you are, we rely on your explicit consent (Article 6(1)(a) and Article 9(2)(a)), given in the app before you invite anyone. You can withdraw it at any time by stopping sharing.</li>
               <li><span class="highlight">Subscriptions:</span> Processing needed to provide the service you purchased (Article 6(1)(b))</li>
               <li><span class="highlight">Usage limits and app verification:</span> Our legitimate interest in preventing abuse and keeping the service secure (Article 6(1)(f))</li>
               <li><span class="highlight">Analytics and Apple Ads attribution:</span> Your consent (Article 6(1)(a)), given in the app and withdrawable at any time with the "Share usage data" switch in Settings. Neither ever involves health data.</li>
@@ -195,7 +210,8 @@
 
           <h2>Data Retention</h2>
           <ul>
-              <li>Your journal stays on your device and in your iCloud account until you delete it</li>
+              <li>Your journal stays on your device until you delete it</li>
+              <li>If you share your panda, it stays in your iCloud account until you stop sharing. Gifts are removed once opened. The latest hello you sent someone stays in their iCloud account until they stop sharing.</li>
               <li>We do not retain the content of AI requests. Google's retention is described in the Google Gemini AI section above.</li>
               <li>The usage-limit counter holds only the current day's count</li>
               <li>If you allowed analytics, that data is kept by PostHog in line with its retention settings. Turning analytics off stops collection.</li>
@@ -205,8 +221,8 @@
           <h2>Your Rights</h2>
           <p>You have full control over your journal:</p>
           <ul>
-              <li><span class="highlight">Export:</span> Download all your data as CSV or PDF at any time</li>
-              <li><span class="highlight">Delete:</span> Remove individual entries in the app. Deleting the app removes the data on your device. If you use iCloud sync, you can also remove Sympta's iCloud data in iOS Settings under your name, then iCloud, then Manage Storage.</li>
+              <li><span class="highlight">Export:</span> Download your data as CSV or PDF, or as a backup file, at any time</li>
+              <li><span class="highlight">Delete:</span> Remove individual entries in the app. Deleting the app removes the data on your device, so make a backup first if you want to keep it. If you used Sympta before version 1.6.0, an older copy of your journal may still be in your iCloud account. You can remove it in iOS Settings under your name, then iCloud, then Manage Storage.</li>
               <li><span class="highlight">Access:</span> View all your stored information within the app</li>
           </ul>
           <p>Depending on where you live, you may also have the right to access, correct, delete, restrict or object to our processing of your personal data, to data portability, and to withdraw consent at any time. To exercise these rights, contact us at <a href="mailto:support@trysympta.com">support@trysympta.com</a>. Because we do not hold your journal on our servers, the only personal data we can act on directly is the random-identifier usage counter and, if you allowed analytics, your analytics data. You also have the right to complain to a data protection authority, such as the UK Information Commissioner's Office (ico.org.uk) or the authority in your EU country.</p>
@@ -214,13 +230,14 @@
           <h2>Security</h2>
           <ul>
               <li>Data is encrypted on your device using iOS security features</li>
-              <li>iCloud sync is protected by Apple's iCloud security. If you turn on Advanced Data Protection for iCloud, it is end-to-end encrypted.</li>
+              <li>Shared pandas are protected by Apple's iCloud security. They contain nothing from your journal.</li>
               <li>Data sent to our cloud function is encrypted in transit</li>
               <li>Optional Face ID/Touch ID protection for app access</li>
           </ul>
 
           <h2>Children's Privacy</h2>
           <p>Sympta is not intended for children under 13. We do not knowingly collect information from children under 13. If you believe a child has provided us with personal information, please contact us.</p>
+          <p>Where the law requires it, such as for some Apple Accounts in California and Texas, Sympta asks your device for your age range (for example "13 to 17") when the app opens. Apple provides only a range, never your date of birth. The range is checked on your device to keep Sympta unavailable to children under 13, and panda sharing unavailable to anyone under 18. It is not sent to us or to any third party.</p>
 
           <h2>Changes to This Policy</h2>
           <p>We may update this privacy policy from time to time. We will notify you of any significant changes through the app. Continued use of Sympta after changes constitutes acceptance of the updated policy.</p>
